@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerialCheck | Inventory Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #170a01;
+        }
+
+        header {
+            background: #c47806;
+            color: #463a25;
+            padding: 24px 7%;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            background: #483109;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            background: #513801;
+        }
+
+        .section {
+            background: #f4f1ee;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e2d7c8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-card small {
+            color: #6b5b45;
+        }
+
+        .summary-card h2 {
+            margin: 10px 0 0;
+            font-size: 28px;
+        }
+
+        .forms {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6c8b5;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            background: white;
+            color: #170a01;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #c47806;
+            border-color: #c47806;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #483109;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #513801;
+        }
+
+        .success, .error {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e2d7c8;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eee8df;
+            color: #483109;
+        }
+
+        tr:hover {
+            background: #f8f3eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .low-stock {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .normal-stock {
+            color: #166534;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #6b5b45;
+            font-size: 14px;
+        }
+
+        .helper {
+            display: block;
+            color: #6b5b45;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+
+        .form-description {
+            color: #6b5b45;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: -8px;
+            margin-bottom: 18px;
+        }
+
+
+        .ocr-tools {
+            padding: 13px;
+            margin: 8px 0 14px;
+            border: 1px solid #e2d7c8;
+            border-radius: 9px;
+            background: white;
+        }
+
+        .ocr-tools button {
+            width: auto;
+            padding: 10px 13px;
+            margin: 5px;
+            font-size: 12px;
+        }
+
+        .ocr-tools video {
+            width: 100%;
+            max-width: 420px;
+            max-height: 250px;
+            margin: 10px 0;
+            background: #171717;
+            border-radius: 8px;
+        }
+
+        .ocr-status {
+            color: #6b5b45;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        footer {
+            text-align: center;
+            color: #6b5b45;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 750px) {
+            .forms {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            header {
+                padding: 22px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SERIALCHECK INVENTORY</h1>
+    <p>Stock Management and Product Logistics System</p>
+</header>
+
+<div class="container">
+
+    <nav class="navigation">
+        <a href="/">Product Verification</a>
+        <a href="/">Home</a>
+    </nav>
+
+    {% if message %}
+    <div class="{{ message_type }}">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <!-- RINGKASAN INVENTARIS -->
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <small>Total Products</small>
+            <h2>{{ summary.total_products }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <small>Total Stock Units</small>
+            <h2>{{ summary.total_stock }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <small>Low Stock Products</small>
+            <h2>{{ summary.low_stock_count }}</h2>
+        </div>
+
+    </section>
+
+    <!-- TAMBAH PRODUK -->
+
+    <section class="section">
+        <h2>01. Add New Product</h2>
+
+        <p class="form-description">
+            Register a new product in the SerialCheck database.
+            Choose the inventory tracking method that suits your product.
+            Initial stock will be zero and can be added through Stock In.
+        </p>
+
+        <form action="/inventory/product/add" method="POST"
+              enctype="multipart/form-data">
+
+            <div class="forms">
+
+                <div class="product-photo-column">
+                    <div class="product-photo-box">
+                        <label>Product Photo</label>
+
+                        <p class="helper">
+                            Upload a product photo or capture one using your camera.
+                        </p>
+
+                        <input
+                            type="file"
+                            id="productImage"
+                            name="product_image"
+                            accept=".png,.jpg,.jpeg"
+                        >
+
+                        <div class="product-camera-actions"
+                             style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;margin-bottom:12px;">
+                            <button type="button" id="productCameraStart">
+                                OPEN CAMERA
+                            </button>
+
+                            <button type="button" id="productCameraCapture" hidden>
+                                CAPTURE PHOTO
+                            </button>
+
+                            <button type="button" id="productCameraStop" hidden>
+                                CLOSE CAMERA
+                            </button>
+                        </div>
+
+                        <video
+                            id="productCameraVideo"
+                            autoplay
+                            playsinline
+                            hidden
+                            style="width:100%;max-width:400px;border-radius:10px;margin-top:12px;"
+                        ></video>
+
+                        <img
+                            id="productImagePreview"
+                            alt="Product photo preview"
+                            hidden
+                            style="display:none;width:100%;max-width:250px;max-height:220px;object-fit:contain;border-radius:10px;margin-top:12px;"
+                        >
+
+                        <p id="productCameraStatus" class="helper"></p>
+                    </div>
+
+                </div>
+
+                <div>
+                    <label>Product Code *</label>
+                    <input
+                        type="text"
+                        name="product_code"
+                        placeholder="Contoh: PRD-001"
+                        required
+                    >
+
+                    <label>Product Name *</label>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Product name"
+                        required
+                    >
+
+                    <label>Brand</label>
+                    <input
+                        type="text"
+                        name="brand"
+                        placeholder="Brand name"
+                    >
+
+                    <label>Category</label>
+                    <input
+                        type="text"
+                        name="category"
+                        placeholder="Product category"
+                    >
+                </div>
+
+                <div>
+                    <label>Tracking Method *</label>
+                    <select name="tracking_mode" required>
+                        <option value="quantity">Quantity Tracking</option>
+                        <option value="serial">Serial Number Tracking</option>
+                    </select>
+
+                    <label>Minimum Stock</label>
+                    <input
+                        type="number"
+                        name="min_stock"
+                        min="0"
+                        value="0"
+                        required
+                    >
+
+                    <label>Description</label>
+                    <textarea
+                        name="description"
+                        placeholder="Product description"
+                    ></textarea>
+
+
+                    <div id="newProductSerialBox" hidden>
+                        <label>Initial Serial Numbers</label>
+
+                        <div class="ocr-tools" data-ocr-widget data-target="newProductSerials">
+                            <label>Upload Serial Number Label</label>
+                            <input type="file" class="ocr-file" accept=".png,.jpg,.jpeg">
+                            <button type="button" class="ocr-read">READ UPLOADED IMAGE</button>
+                            <button type="button" class="ocr-camera-start">SCAN SERIAL NUMBER</button>
+                            <video class="ocr-video" autoplay playsinline hidden></video>
+                            <button type="button" class="ocr-capture" hidden>CAPTURE AND SCAN</button>
+                            <p class="ocr-status">OCR results will be added to the serial number list.</p>
+                        </div>
+
+                        <textarea
+                            id="newProductSerials"
+                            name="initial_serials"
+                            placeholder="Enter one 12-digit serial number per line"
+                        ></textarea>
+
+                        <small class="helper">
+                            Review the OCR results before adding the product.
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit">ADD PRODUCT</button>
+
+        </form>
+    </section>
+
+    <!-- STOCK IN DAN STOCK OUT -->
+
+    <div class="forms">
+
+        <section class="section">
+            <h2>02. Stock In</h2>
+
+            <form action="/inventory/stock-in" method="POST">
+
+                <label>Product</label>
+
+                <select name="product_id" id="inProduct" required>
+                    <option value="">Select Product</option>
+
+                    {% for product in products %}
+                    <option
+                        value="{{ product.id }}"
+                        data-mode="{{ product.tracking_mode }}"
+                    >
+                        {{ product.product_code }} - {{ product.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Tracking Method</label>
+
+                <input
+                    type="text"
+                    id="inMode"
+                    readonly
+                    placeholder="Select a product first"
+                >
+
+                <input
+                    type="hidden"
+                    name="mode"
+                    id="inModeHidden"
+                >
+
+                <div id="inQuantityBox" hidden>
+                    <label>Quantity</label>
+                    <input
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        step="1"
+                        placeholder="Enter quantity"
+                    >
+                </div>
+
+                <div id="inSerialBox" hidden>
+                    <label>Serial Numbers</label>
+
+                    <div class="ocr-tools" data-ocr-widget data-target="inSerials">
+                        <label>Upload Label Image</label>
+                        <input type="file" class="ocr-file" accept=".png,.jpg,.jpeg">
+                        <button type="button" class="ocr-read">READ UPLOADED IMAGE</button>
+                        <button type="button" class="ocr-camera-start">OPEN CAMERA</button>
+                        <video class="ocr-video" autoplay playsinline hidden></video>
+                        <button type="button" class="ocr-capture" hidden>CAPTURE AND READ</button>
+                        <p class="ocr-status">Use one image for each serial number.</p>
+                    </div>
+
+                    <textarea
+                        id="inSerials"
+                        name="serials"
+                        placeholder="Enter one 12-digit serial number per line"
+                    ></textarea>
+                    <small class="helper">
+                        Separate serial numbers using new lines or commas.
+                    </small>
+                </div>
+
+                <label>Notes</label>
+                <textarea
+                    name="notes"
+                    placeholder="Transaction notes (optional)"
+                    style="min-height:70px"
+                ></textarea>
+
+                <button type="submit">PROCESS STOCK IN</button>
+
+            </form>
+        </section>
+
+        <section class="section">
+            <h2>03. Stock Out</h2>
+
+            <form action="/inventory/stock-out" method="POST">
+
+                <label>Product</label>
+
+                <select name="product_id" id="outProduct" required>
+                    <option value="">Select Product</option>
+
+                    {% for product in products %}
+                    <option
+                        value="{{ product.id }}"
+                        data-mode="{{ product.tracking_mode }}"
+                    >
+                        {{ product.product_code }} - {{ product.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Tracking Method</label>
+
+                <input
+                    type="text"
+                    id="outMode"
+                    readonly
+                    placeholder="Select a product first"
+                >
+
+                <input
+                    type="hidden"
+                    name="mode"
+                    id="outModeHidden"
+                >
+
+                <div id="outQuantityBox" hidden>
+                    <label>Quantity</label>
+                    <input
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        step="1"
+                        placeholder="Enter quantity"
+                    >
+                </div>
+
+                <div id="outSerialBox" hidden>
+                    <label>Serial Numbers</label>
+                    <textarea
+                        name="serials"
+                        placeholder="Enter one 12-digit serial number per line"
+                    ></textarea>
+                    <small class="helper">
+                        Only serial numbers currently available in stock can be checked out.
+                    </small>
+                </div>
+
+                <label>Notes</label>
+                <textarea
+                    name="notes"
+                    placeholder="Transaction notes (optional)"
+                    style="min-height:70px"
+                ></textarea>
+
+                <button type="submit">PROCESS STOCK OUT</button>
+
+            </form>
+        </section>
+
+    </div>
+
+    <!-- INVENTORY OVERVIEW -->
+
+    <section class="section">
+        <h2>04. Inventory Overview</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Product Code</th>
+                        <th>Product Name</th>
+                        <th>Brand</th>
+                        <th>Tracking Mode</th>
+                        <th>Available Stock</th>
+                        <th>Minimum Stock</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in inventory %}
+                    <tr>
+                        <td>
+                            {% if item.image_path %}
+                                <img
+                                    src="{{ url_for('static', filename=item.image_path) }}"
+                                    alt="{{ item.name }}"
+                                    loading="lazy"
+                                    style="width:65px;height:65px;object-fit:cover;border-radius:8px;"
+                                >
+                            {% else %}
+                                <span class="empty">No photo</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.product_code }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.brand or "-" }}</td>
+                        <td>
+                            {% if item.tracking_mode == "serial" %}
+                                <span class="badge">Serial</span>
+                            {% else %}
+                                <span class="badge">Quantity</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.stock_available }}</td>
+                        <td>{{ item.min_stock }}</td>
+                        <td>
+                            {% if item.low_stock %}
+                                <span class="low-stock">Low Stock</span>
+                            {% else %}
+                                <span class="normal-stock">Available</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.tracking_mode == "serial" %}
+                                <a
+                                    href="/inventory/product/{{ item.id }}/serials"
+                                    style="
+                                        display: inline-block;
+                                        padding: 8px 11px;
+                                        background: #483109;
+                                        color: white;
+                                        text-decoration: none;
+                                        border-radius: 7px;
+                                        font-size: 11px;
+                                        font-weight: bold;
+                                        white-space: nowrap;
+                                    "
+                                >
+                                    View Serial Numbers
+                                </a>
+                            {% else %}
+                                <span class="empty">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No products available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+
+    <section class="section">
+        <h2>05. Inventory Transaction History</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction Code</th>
+                        <th>Type</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Tracking Mode</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in transactions %}
+                    <tr>
+                        <td>{{ item.transaction_code }}</td>
+                        <td>
+                            {% if item.transaction_type == "IN" %}
+                                <span class="normal-stock">Stock In</span>
+                            {% else %}
+                                <span class="low-stock">Stock Out</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.tracking_mode }}</td>
+                        <td>{{ item.created_at }}</td>
+                        <td>{{ item.notes or "-" }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No transactions available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    SerialCheck - Inventory Management System
+</footer>
+
+<script>
+function configureStockForm(prefix) {
+    const productSelect = document.getElementById(prefix + "Product");
+    const modeInput = document.getElementById(prefix + "Mode");
+    const modeHidden = document.getElementById(prefix + "ModeHidden");
+    const quantityBox = document.getElementById(prefix + "QuantityBox");
+    const serialBox = document.getElementById(prefix + "SerialBox");
+
+    const quantityInput = quantityBox.querySelector("input");
+    const serialInput = serialBox.querySelector("textarea");
+
+    function updateForm() {
+        const selected = productSelect.options[productSelect.selectedIndex];
+        const mode = selected ? selected.dataset.mode : "";
+
+        modeInput.value = mode === "serial"
+            ? "Serial Number Tracking"
+            : mode === "quantity"
+                ? "Quantity Tracking"
+                : "";
+
+        modeHidden.value = mode;
+
+        quantityBox.hidden = mode !== "quantity";
+        serialBox.hidden = mode !== "serial";
+
+        quantityInput.required = mode === "quantity";
+        serialInput.required = mode === "serial";
+
+        quantityInput.disabled = mode !== "quantity";
+        serialInput.disabled = mode !== "serial";
+    }
+
+    productSelect.addEventListener("change", updateForm);
+    updateForm();
+}
+
+configureStockForm("in");
+configureStockForm("out");
+</script>
+
+
+<script>
+/* Tampilkan input serial awal jika produk memakai Serial Tracking. */
+const trackingSelect = document.querySelector('select[name="tracking_mode"]');
+const newProductSerialBox = document.getElementById("newProductSerialBox");
+const newProductSerials = document.getElementById("newProductSerials");
+
+function updateNewProductSerialBox() {
+    const active = trackingSelect.value === "serial";
+    newProductSerialBox.hidden = !active;
+    newProductSerials.disabled = !active;
+}
+
+trackingSelect.addEventListener("change", updateNewProductSerialBox);
+updateNewProductSerialBox();
+
+
+/* OCR upload dan kamera untuk Stock In serta Add Product. */
+document.querySelectorAll("[data-ocr-widget]").forEach(widget => {
+    const fileInput = widget.querySelector(".ocr-file");
+    const readButton = widget.querySelector(".ocr-read");
+    const cameraButton = widget.querySelector(".ocr-camera-start");
+    const captureButton = widget.querySelector(".ocr-capture");
+    const video = widget.querySelector(".ocr-video");
+    const status = widget.querySelector(".ocr-status");
+    const target = document.getElementById(widget.dataset.target);
+
+    let stream = null;
+
+    function stopCamera() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+
+        video.srcObject = null;
+        video.hidden = true;
+        captureButton.hidden = true;
+        cameraButton.hidden = false;
+    }
+
+    async function sendImage(file) {
+        if (!file) {
+            status.textContent = "Please select an image first.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+        formData.append("engine", "serial");
+        formData.append("threads", "4");
+
+        status.textContent = "Reading serial number...";
+        readButton.disabled = true;
+        captureButton.disabled = true;
+
+        try {
+            const response = await fetch("/ocr-read", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "OCR failed.");
+            }
+
+            const current = target.value.trim();
+            target.value = current
+                ? current + "\n" + result.serial
+                : result.serial;
+
+            target.dispatchEvent(new Event("input", { bubbles: true }));
+
+            status.textContent =
+                "Recognized: " + result.serial +
+                ". Review the result before saving.";
+
+            fileInput.value = "";
+
+        } catch (error) {
+            status.textContent = "Failed to read image: " + error.message;
+        } finally {
+            readButton.disabled = false;
+            captureButton.disabled = false;
+        }
+    }
+
+    readButton.addEventListener("click", () => {
+        sendImage(fileInput.files[0]);
+    });
+
+    cameraButton.addEventListener("click", async () => {
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: "environment" } },
+                audio: false
+            });
+
+            video.srcObject = stream;
+            video.hidden = false;
+            captureButton.hidden = false;
+            cameraButton.hidden = true;
+
+            status.textContent = "Camera is active. Point it at the serial number label.";
+
+        } catch (error) {
+            status.textContent = "Unable to access camera: " + error.message;
+        }
+    });
+
+    captureButton.addEventListener("click", () => {
+        if (!video.videoWidth) {
+            status.textContent = "Camera is not ready.";
+            return;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0);
+
+        canvas.toBlob(blob => {
+            if (!blob) {
+                status.textContent = "Failed to capture photo.";
+                return;
+            }
+
+            const file = new File(
+                [blob],
+                "camera_capture.jpg",
+                { type: "image/jpeg" }
+            );
+
+            stopCamera();
+            sendImage(file);
+
+        }, "image/jpeg", 0.92);
+    });
+
+    window.addEventListener("beforeunload", stopCamera);
+});
+
+/* KAMERA KHUSUS FOTO PRODUK BARU */
+const productImageInput = document.getElementById("productImage");
+const productCameraStart = document.getElementById("productCameraStart");
+const productCameraCapture = document.getElementById("productCameraCapture");
+const productCameraStop = document.getElementById("productCameraStop");
+const productCameraVideo = document.getElementById("productCameraVideo");
+const productImagePreview = document.getElementById("productImagePreview");
+const productCameraStatus = document.getElementById("productCameraStatus");
+
+let productCameraStream = null;
+
+function stopProductCamera() {
+    if (productCameraStream) {
+        productCameraStream.getTracks().forEach(track => track.stop());
+        productCameraStream = null;
+    }
+
+    productCameraVideo.srcObject = null;
+    productCameraVideo.hidden = true;
+    productCameraStart.hidden = false;
+    productCameraCapture.hidden = true;
+    productCameraStop.hidden = true;
+}
+
+productImageInput.addEventListener("change", () => {
+    const file = productImageInput.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        productCameraStatus.textContent = "The selected file must be an image.";
+        productImageInput.value = "";
+        return;
+    }
+
+    productImagePreview.src = URL.createObjectURL(file);
+    productImagePreview.hidden = false;
+    productImagePreview.style.display = "block";
+    productCameraStatus.textContent = "Product photo is ready to be saved.";
+});
+
+productCameraStart.addEventListener("click", async () => {
+    try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error(
+                "Camera access requires HTTPS or localhost. Open http://127.0.0.1:5000/inventory"
+            );
+        }
+
+        productCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+        });
+
+        productCameraVideo.srcObject = productCameraStream;
+        productCameraVideo.hidden = false;
+
+        productCameraStart.hidden = true;
+        productCameraCapture.hidden = false;
+        productCameraStop.hidden = false;
+
+        productCameraStatus.textContent = "";
+
+        await productCameraVideo.play();
+
+    } catch (error) {
+        stopProductCamera();
+        productCameraStatus.textContent =
+            "Unable to access camera: " + error.message;
+    }
+});
+
+productCameraStop.addEventListener("click", () => {
+    stopProductCamera();
+    productCameraStatus.textContent = "Camera is closed.";
+});
+
+productCameraCapture.addEventListener("click", () => {
+    if (!productCameraVideo.videoWidth) {
+        productCameraStatus.textContent = "Camera is not ready.";
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = productCameraVideo.videoWidth;
+    canvas.height = productCameraVideo.videoHeight;
+
+    const context = canvas.getContext("2d");
+    context.drawImage(
+        productCameraVideo,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    canvas.toBlob(blob => {
+        if (!blob) {
+            productCameraStatus.textContent = "Failed to capture photo.";
+            return;
+        }
+
+        const file = new File(
+            [blob],
+            "product_camera.jpg",
+            { type: "image/jpeg" }
+        );
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        productImageInput.files = transfer.files;
+
+        productImagePreview.src = URL.createObjectURL(file);
+        productImagePreview.hidden = false;
+        productImagePreview.style.display = "block";
+
+        productCameraStatus.textContent =
+            "Photo captured successfully and is ready to be saved.";
+
+        stopProductCamera();
+
+    }, "image/jpeg", 0.92);
+});
+
+window.addEventListener("beforeunload", stopProductCamera);
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+{
+    "labels": [
+        "Serial CPU",
+        "OpenMP"
+    ],
+    "execution_time": [
+        17.3434,
+        5.7998
+    ],
+    "speedup": 2.9904,
+    "throughput": [
+        691.9,
+        2069.05
+    ],
+    "threads": 4,
+    "count": 12,
+    "repeat": 5
+}

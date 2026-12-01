@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SerialCheck | Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #170a01;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #c47806;
+            color: #463a25;
+            padding: 22px 7%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.7px;
+        }
+
+        header p {
+            color: #463a25;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #463a25;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: #f4f1ee;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+            scroll-margin-top: 90px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* HOME */
+
+        .hero {
+            background: linear-gradient(135deg, #483109, #80500d);
+            color: #fffaf1;
+            padding: 45px 35px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(72, 49, 9, 0.15);
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #f8dba7;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            line-height: 1.2;
+            max-width: 650px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #f1e3ca;
+            font-size: 14px;
+            max-width: 680px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .hero-btn.primary {
+            background: #c47806;
+            color: white;
+        }
+
+        .hero-btn.secondary {
+            border: 1px solid #e5c99b;
+            color: white;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .home-description {
+            margin-bottom: 25px;
+        }
+
+        .home-description p {
+            color: #6b5b45;
+            font-size: 14px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #e2d7c8;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-number {
+            color: #c47806;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #483109;
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: #6b5b45;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .feature-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: #a36608;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .feature-link:hover {
+            text-decoration: underline;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .workflow-item {
+            background: #eee8df;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .workflow-item strong {
+            display: block;
+            color: #483109;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .workflow-item span {
+            color: #6b5b45;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6c8b5;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: white;
+            color: #170a01;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #c47806;
+            border-color: #c47806;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #483109;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #513801;
+        }
+
+        /* RESULT */
+
+        .result {
+            border-left: 5px solid #e3c116;
+        }
+
+        .serial {
+            font-size: 29px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .invalid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .metric small {
+            color: #64748b;
+        }
+
+        .metric h3 {
+            margin-top: 8px;
+            font-size: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .demo-notice {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .preview {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+
+        .camera-panel {
+            padding: 14px;
+            margin: 10px 0 18px;
+            border: 1px solid #e2d7c8;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .camera-panel button {
+            width: auto;
+            padding: 10px 14px;
+            margin: 5px 6px 5px 0;
+            font-size: 12px;
+        }
+
+        .camera-video {
+            width: 100%;
+            max-width: 460px;
+            max-height: 280px;
+            margin: 12px 0;
+            background: #171717;
+            border-radius: 8px;
+        }
+
+        .camera-status {
+            color: #6b5b45;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* PERFORMANCE ANALYTICS */
+
+        .analytics-toolbar {
+            max-width: 220px;
+            margin-top: 22px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid #e2d7c8;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .chart-card h3 {
+            margin-bottom: 12px;
+            color: #483109;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+        }
+
+        .chart-card[hidden] {
+            display: none;
+        }
+
+        .benchmark-info {
+            color: #6b5b45;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        /* HISTORY */
+
+        .history-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 18px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e2d7c8;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            background: #eee8df;
+            color: #483109;
+        }
+
+        .history-table tr:hover {
+            background: #f8f3eb;
+        }
+
+        .empty-history {
+            color: #6b5b45;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            color: #6b5b45;
+            padding: 25px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+            .header-content {
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 30px 22px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .serial {
+                font-size: 21px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER AND NAVIGATION -->
+
+<header>
+    <div class="header-content">
+
+        <div>
+            <h1>SERIALCHECK</h1>
+            <p>Product Serial Number Recognition and Verification System</p>
+        </div>
+
+        <nav>
+            <a href="/#home">HOME</a>
+            <a href="/verification">VERIFICATION</a>
+            <a href="/inventory">INVENTORY</a>
+            <a href="/verification#analytics">ANALYTICS</a>
+            <a href="/verification#history">HISTORY</a>
+        </nav>
+
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- 01. HOME -->
+
+    <section class="hero" id="home">
+
+        <span class="hero-label">PRODUCT VERIFICATION & INVENTORY SYSTEM</span>
+
+        <h2>Welcome to SerialCheck</h2>
+
+        <p>
+            SerialCheck is a product serial number recognition and verification system
+            integrated with inventory management. It
+            uses Optical Character Recognition (OCR) technology to
+            read serial numbers from product label images and match
+            the results against the database.
+        </p>
+
+        <p style="margin-top: 12px;">
+            In addition to product verification, SerialCheck helps manage incoming and outgoing stock, monitor inventory levels, and analyze processing performance using Serial CPU and OpenMP.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/verification" class="hero-btn primary">
+                Start Verification
+            </a>
+
+            <a href="/inventory" class="hero-btn secondary">
+                Open Inventory
+            </a>
+        </div>
+
+    </section>
+
+    <!-- 02. SYSTEM OVERVIEW -->
+
+    <section class="section home-description">
+
+        <h2>What Can You Do with SerialCheck?</h2>
+
+        <p>
+            SerialCheck provides several integrated features to support product verification and
+            inventory management.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 01</div>
+                <h3>Product Verification</h3>
+                <p>
+                    Reads product serial numbers from label images using OCR, then checks whether the serial numbers are registered
+                    in the database or have already been used.
+                </p>
+                <a href="/verification" class="feature-link">
+                    Go to Verification →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 02</div>
+                <h3>Inventory Management</h3>
+                <p>
+                    Manage product data, record incoming and outgoing stock, and monitor available inventory.
+                </p>
+                <a href="/inventory" class="feature-link">
+                    Go to Inventory →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 03</div>
+                <h3>Stock Monitoring</h3>
+                <p>
+                    Monitor product availability by stock quantity or serial number, including products that reach their minimum stock levels.
+                </p>
+                <a href="/inventory" class="feature-link">
+                    Monitor Stock →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 04</div>
+                <h3>Performance Analytics</h3>
+                <p>
+                    Displays a comparison of processing time, speedup,
+                    and throughput between Serial CPU and OpenMP.
+                </p>
+                <a href="/verification#analytics" class="feature-link">
+                    View Analytics →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 05</div>
+                <h3>Verification History</h3>
+                <p>
+                    Store serial number verification records,
+                    the inference engine used, processing time,
+                    and verification date.
+                </p>
+                <a href="/verification#history" class="feature-link">
+                    View History →
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">FEATURE 06</div>
+                <h3>Transaction History</h3>
+                <p>
+                    Record incoming and outgoing stock activities to
+                    inventory changes can be traced.
+                </p>
+                <a href="/inventory" class="feature-link">
+                    View Transactions →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 03. HOW THE SYSTEM WORKS -->
+
+    <section class="section">
+
+        <h2>How the System Works</h2>
+
+        <p>
+            SerialCheck performs product serial number verification through the following steps.
+        </p>
+
+        <div class="workflow">
+
+            <div class="workflow-item">
+                <strong>01. Image Input</strong>
+                <span>
+                    Upload a product label image.
+                </span>
+            </div>
+
+            <div class="workflow-item">
+                <strong>02. Preprocessing</strong>
+                <span>
+                    The image is processed to meet the model requirements.
+                </span>
+            </div>
+
+            <div class="workflow-item">
+                <strong>03. OCR Inference</strong>
+                <span>
+                    The system reads the serial number using Serial CPU or OpenMP.
+                </span>
+            </div>
+
+            <div class="workflow-item">
+                <strong>04. Database Verification</strong>
+                <span>
+                    The serial number is matched against the product database.
+                </span>
+            </div>
+
+            <div class="workflow-item">
+                <strong>05. Verification Result</strong>
+                <span>
+                    The system displays the verification result.
+                </span>
+            </div>
+
+        </div>
+
+        <p style="margin-top: 18px; color: #6b5b45; font-size: 13px;">
+            Note: OCR results are used for product verification.
+            Inventory quantity changes are still recorded through
+            Stock In and Stock Out after staff confirmation.
+        </p>
+
+    </section>
+
+
+</div>
+
+<footer>
+    <strong>SERIALCHECK</strong>
+    <br>
+    Product Serial Number Recognition and Verification System
+    <br>
+    Local AI and Parallel Computing Project
+</footer>
+
+
+
+
+
+</body>
+</html>
+

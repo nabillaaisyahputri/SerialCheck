@@ -1,0 +1,64 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local database and backups
+database/*.db
+database/backup/
+*.backup*
+*.before_*
+
+# Uploaded files and temporary data
+frontend/static/uploads/
+data/
+*.npy
+preprocessing/*.bin
+
+# Compiled binaries
+build/serial_infer
+build/openmp_infer
+build/preprocess_serial
+build/preprocess_openmp
+
+# Debug images
+debug_*.png
+digit_*.png
+preview*.png
+adaptive_*.png
+jingga_gray.png
+otsu_putih_baru.png
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# AI model backups
+ai/backup/
+
+# Temporary binary and test files
+*.bin
+input*.npy
+preprocessing/*.npy
+
+# Root-level debug and test images
+adaptive_*.png
+debug_*.png
+digit_*.png
+preview*.png
+jingga_gray.png
+otsu_putih_baru.png
+
+# Local uploads
+frontend/static/uploads/
+
+# Keep the trained inference weights
+!ai/weights.bin
+
+# Local backup and legacy files
+frontend/app_backup.py
+preprocessing/prepocessing.py

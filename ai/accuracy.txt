@@ -1,0 +1,7 @@
+Dataset: MNIST + Synthetic Printed Digits
+Arsitektur: 784-512-256-10
+Epoch: 8
+MNIST accuracy: 97.92%
+Printed digit accuracy: 99.57%
+Best combined score: 99.07%
+Device: cpu
